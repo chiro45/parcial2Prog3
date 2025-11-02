@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Simpson Characters Explorer - Explora todos los personajes de Los Simpsons">
+    <meta name="author" content="Student Name">
+    <title>Simpson Characters Explorer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Header con buscador -->
+    <header class="header">
+        <div class="header__container">
+            <h1 class="header__title">
+                <span class="header__logo">🍩</span>
+                Simpson Characters Explorer
+            </h1>
+
+            <div class="search-container">
+                <input type="search" id="searchInput" class="search-input"
+                    placeholder="Buscar por nombre o ocupación..." aria-label="Buscar personajes">
+
+            </div>
+
+            <div class="header__controls">
+                <button id="sortButton" class="btn btn--secondary" aria-label="Ordenar alfabéticamente">
+                    A-Z ↕
+                </button>
+                <button id="themeToggle" class="btn btn--icon" aria-label="Cambiar tema">
+                    🌙
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="main">
+        <!-- Loader -->
+        <div id="loader" class="loader">
+            <div class="loader__spinner"></div>
+            <p class="loader__text">Cargando personajes...</p>
+        </div>
+
+        <!-- Mensaje de error -->
+        <div id="errorMessage" class="error-message"></div>
+
+        <!-- Mensaje cuando no hay resultados -->
+        <div id="noResults" class="no-results" style="display: none;">
+            <p class="no-results__text">😔 No se encontraron personajes</p>
+            <p class="no-results__hint">Intenta con otro término de búsqueda</p>
+        </div>
+
+        <!-- Grid de personajes -->
+        <div id="charactersGrid" class="characters-grid"></div>
+
+        <!-- Paginación -->
+        <div id="pagination" class="pagination" style="display: none;">
+            <button id="prevPage" class="btn btn--pagination" disabled>
+                ← Anterior
+            </button>
+            <span id="pageInfo" class="pagination__info">
+                Página <span id="currentPage">1</span> de <span id="totalPages">1</span>
+            </span>
+            <button id="nextPage" class="btn btn--pagination">
+                Siguiente →
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer__container">
+            <p class="footer__text">
+                © 2024 Simpson Characters Explorer |
+                Datos de <a href="https://thesimpsonsapi.com" target="_blank" rel="noopener">The Simpsons API</a>
+            </p>
+            <p class="footer__credits">
+                Desarrollado con TypeScript 💙 por [Nombre del Estudiante]
+            </p>
+        </div>
+    </footer>
+
+    <!-- Template para skeleton loading (opcional) -->
+    <template id="skeletonTemplate">
+        <div class="skeleton-card">
+            <div class="skeleton skeleton--image"></div>
+            <div class="skeleton skeleton--text"></div>
+            <div class="skeleton skeleton--text skeleton--text-small"></div>
+        </div>
+    </template>
+    <script type="module" src="dist/app.js" defer></script>
+
+</body>
+
+</html>
